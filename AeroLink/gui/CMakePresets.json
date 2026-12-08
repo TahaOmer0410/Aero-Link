@@ -1,0 +1,29 @@
+{
+    "version": 6,
+    "configurePresets": [
+        {
+            "name": "w64devkit",
+            "displayName": "w64devkit (64-bit mingw-w64 GCC)",
+            "description": "Builds the raylib GUI with D:/w64devkit. The old 32-bit MinGW cannot link raylib.",
+            "generator": "MinGW Makefiles",
+            "binaryDir": "${sourceDir}/../build",
+            "environment": {
+                "PATH": "D:/w64devkit/bin;$penv{PATH}"
+            },
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug",
+                "CMAKE_C_COMPILER": "D:/w64devkit/bin/gcc.exe",
+                "CMAKE_CXX_COMPILER": "D:/w64devkit/bin/g++.exe",
+                "CMAKE_MAKE_PROGRAM": "D:/w64devkit/bin/mingw32-make.exe",
+                "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+            }
+        }
+    ],
+    "buildPresets": [
+        {
+            "name": "w64devkit",
+            "displayName": "w64devkit",
+            "configurePreset": "w64devkit"
+        }
+    ]
+}
